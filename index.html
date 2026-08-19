@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>NOWHERE — Coffee & Cocktails</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <style>
+        /* =========================
+       RESET
+    ========================= */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #111;
+            color: #eee;
+            font-family: "Inter", Arial, sans-serif;
+            font-weight: 300;
+            overflow-x: hidden;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+
+        /* =========================
+       LOADER
+    ========================= */
+
+        .loader {
+            position: fixed;
+            inset: 0;
+            background: #111;
+            z-index: 9999;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            transition:
+                opacity .8s ease,
+                visibility .8s ease;
+        }
+
+        .loader.hide {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .loader-text {
+            font-size: 14px;
+            letter-spacing: .18em;
+            text-transform: uppercase;
+        }
+
+
+        /* =========================
+       HEADER
+    ========================= */
+
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+
+            width: 100%;
+            padding: 24px 30px;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            z-index: 100;
+
+            mix-blend-mode: difference;
+        }
+
+        .logo {
+            font-size: 18px;
+            letter-spacing: -.03em;
+            font-weight: 500;
+        }
+
+        nav {
+            display: flex;
+            gap: 28px;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: .08em;
+        }
+
+        nav a {
+            position: relative;
+        }
+
+        nav a::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -5px;
+
+            width: 0;
+            height: 1px;
+
+            background: white;
+            transition: width .3s ease;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+
+        /* =========================
+       HERO
+    ========================= */
+
+        .hero {
+            min-height: 100vh;
+
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+
+            padding: 140px 30px 30px;
+        }
+
+        .hero-title {
+            font-size: clamp(80px, 18vw, 270px);
+            line-height: .78;
+            letter-spacing: -.075em;
+            font-weight: 300;
+
+            overflow: hidden;
+        }
+
+        .hero-title span {
+            display: block;
+            transform: translateY(110%);
+            animation: titleUp 1.3s cubic-bezier(.16, 1, .3, 1) forwards;
+        }
+
+        .hero-title span:nth-child(2) {
+            animation-delay: .12s;
+        }
+
+        @keyframes titleUp {
+            to {
+                transform: translateY(0);
+            }
+        }
+
+        .hero-bottom {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .hero-intro {
+            max-width: 420px;
+        }
+
+        .scroll {
+            text-align: right;
+            opacity: .55;
+        }
+
+
+        /* =========================
+       INTRO
+    ========================= */
+
+        section {
+            padding: 160px 30px;
+        }
+
+        .intro {
+            min-height: 100vh;
+
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+
+            gap: 80px;
+        }
+
+        .section-label {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: .12em;
+            opacity: .45;
+            margin-bottom: 40px;
+        }
+
+        .intro-text {
+            font-size: clamp(28px, 4vw, 62px);
+            line-height: 1.04;
+            letter-spacing: -.045em;
+        }
+
+        .intro-text em {
+            font-style: normal;
+            opacity: .45;
+        }
+
+
+        /* =========================
+       IMAGE
+    ========================= */
+
+        .image-section {
+            padding: 0 30px;
+        }
+
+        .image-wrapper {
+            width: 100%;
+            height: 85vh;
+            overflow: hidden;
+            background: #222;
+        }
+
+        .image-wrapper img {
+            transition: transform 1.2s cubic-bezier(.16, 1, .3, 1);
+        }
+
+        .image-wrapper:hover img {
+            transform: scale(1.035);
+        }
+
+
+        /* =========================
+       BAR
+    ========================= */
+        #time{
+            font-size: 20px;
+            height: fit-content;
+            margin: 0px;
+        }
+        .bars {
+            padding-top: 0px;
+            padding-bottom: 200px;
+        }
+
+        .bar-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .bar {
+            padding: 0px;
+            min-height: 65vh;
+            border-top: 1px solid #444;
+
+            /* padding-top: 20px; */
+
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .bar-number {
+            font-size: 12px;
+            opacity: .4;
+        }
+
+        .bar-name {
+            display: flex;
+            margin: 20px;
+            height: 100px;
+            align-items: center;
+            justify-content: center;
+            font-size: clamp(50px, 8vw, 120px);
+            line-height: .85;
+            letter-spacing: -.06em;
+        }
+
+        .bar-info {
+            color: #fff;
+            display: flex;
+            justify-content: space-between;
+
+            font-size: 12px;
+            opacity: .65;
+        }
+
+
+        /* =========================
+       QUOTE
+    ========================= */
+
+        .quote {
+            min-height: 90vh;
+
+            display: flex;
+            align-items: center;
+        }
+
+        .quote p {
+            max-width: 1100px;
+
+            font-size: clamp(42px, 7vw, 110px);
+            line-height: .92;
+            letter-spacing: -.065em;
+        }
+
+        .quote span {
+            opacity: .35;
+        }
+
+
+        /* =========================
+       CONTACT
+    ========================= */
+
+        .contact {
+            border-top: 1px solid #333;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+        }
+
+        .contact-title {
+            font-size: clamp(60px, 10vw, 160px);
+            line-height: .8;
+            letter-spacing: -.07em;
+        }
+
+        .contact-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+
+        .info-title {
+            margin-bottom: 15px;
+
+            font-size: 10px;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+
+            opacity: .4;
+        }
+
+        .info-content {
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .info-content a {
+            transition: opacity .2s ease;
+        }
+
+        .info-content a:hover {
+            opacity: .45;
+        }
+
+
+        /* =========================
+       FOOTER
+    ========================= */
+
+        footer {
+            padding: 30px;
+
+            display: flex;
+            justify-content: space-between;
+
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: .08em;
+
+            opacity: .45;
+        }
+
+
+        /* =========================
+       REVEAL
+    ========================= */
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+
+            transition:
+                opacity 1s ease,
+                transform 1s cubic-bezier(.16, 1, .3, 1);
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+
+        /* =========================
+       RESPONSIVE
+    ========================= */
+
+        @media (max-width: 768px) {
+
+            header {
+                padding: 20px;
+            }
+
+            nav {
+                gap: 14px;
+                font-size: 10px;
+            }
+
+            .hero {
+                padding: 130px 20px 20px;
+            }
+
+            .hero-title {
+                font-size: 25vw;
+            }
+
+            .hero-bottom {
+                grid-template-columns: 1fr;
+            }
+
+            .scroll {
+                text-align: left;
+            }
+
+            section {
+                padding: 100px 20px;
+            }
+
+            .intro {
+                grid-template-columns: 1fr;
+                min-height: auto;
+                gap: 80px;
+            }
+
+            .image-section {
+                padding: 0 20px;
+            }
+
+            .image-wrapper {
+                height: 65vh;
+            }
+
+            .bar-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .bar {
+                min-height: 55vh;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-info {
+                grid-template-columns: 1fr;
+            }
+
+            footer {
+                padding: 20px;
+
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+
+
+<body>
+
+    <!-- LOADER -->
+    <div class="loader">
+        <div class="loader-text">Nowhere to be found</div>
+    </div>
+
+
+    <!-- HEADER -->
+
+
+
+    <!-- HERO -->
+    <main>
+
+
+
+
+        <!-- STORY -->
+        <section class="intro reveal" id="story">
+            <div class="intro-text">
+
+                Câu chuyện bắt đầu từ mong muốn
+                của những con người muốn tìm
+                một nơi để <em>trốn.</em>
+
+                <br><br>
+
+                Một nơi để chậm lại,
+                để gặp nhau,
+                để tìm lại chính mình.
+
+                <br><br>
+
+                <em>
+                    Và có thể,
+                    chỉ đơn giản là biến mất
+                    một lúc.
+                </em>
+
+            </div>
+
+        </section>
+
+
+        <!-- IMAGE -->
+
+
+
+        <!-- BARS -->
+        <section class="bars reveal" id="bar">
+
+            <div class="section-label">
+                02 — The place
+            </div>
+
+            <div class="bar-grid">
+
+                <article class="bar">
+
+                    <a href="./coffee.html">
+                        <section class="image-section reveal">
+
+                        <div class="image-wrapper">
+
+                            <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=2000&q=85"
+                                alt="Coffee bar">
+
+                        </div>
+
+                    </section>
+
+                    <h2 class="bar-name">
+                        ESPRESSO BAR
+                    </h2>
+                    <span class="bar-name" id="time">07:00 — 17:30</span>
+
+                    </a>
+
+                </article>
+                <article class="bar">
+
+                    <a href="./bar.html">
+                        <section class="image-section reveal">
+
+                        <div class="image-wrapper">
+
+                            <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=2000&q=85"
+                                alt="Coffee bar">
+
+                        </div>
+
+                    </section>
+
+                    <h2 class="bar-name">
+                        COCKTAILS BAR
+                    </h2>
+                    <span class="bar-name" id="time">18:00 — 00:00</span>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- QUOTE -->
+        <section class="quote reveal">
+
+            <p>
+                “Liệu còn ai giống mình
+                <span>ngoài kia?</span>”
+            </p>
+
+        </section>
+
+
+        <!-- SECOND IMAGE -->
+        <section class="image-section reveal">
+
+            <div class="image-wrapper">
+
+                <img src="https://images.unsplash.com/photo-1515003197210-e0cd71810b5f?auto=format&fit=crop&w=2000&q=85"
+                    alt="Bar atmosphere">
+
+            </div>
+
+        </section>
+
+
+        <!-- CONTACT -->
+        <section class="contact reveal" id="contact">
+
+            <div class="contact-grid">
+
+                <h2 class="contact-title">
+                    COME<br>
+                    FIND<br>
+                    US.
+                </h2>
+
+
+                <div class="contact-info">
+
+                    <div>
+
+                        <div class="info-title">
+                            Address
+                        </div>
+
+                        <div class="info-content">
+                            Nhà số 5<br>
+                            Kiệt 21 Lê Quý Đôn<br>
+                            Huế, Việt Nam
+                        </div>
+
+                    </div>
+
+
+                    <div>
+
+                        <div class="info-title">
+                            Opening hours
+                        </div>
+
+                        <div class="info-content">
+                            Espresso Bar<br>
+                            07:00 — 17:30
+
+                            <br><br>
+
+                            Cocktails Bar<br>
+                            18:00 — 00:00
+                        </div>
+
+                    </div>
+
+
+                    <div>
+
+                        <div class="info-title">
+                            Reservation
+                        </div>
+
+                        <div class="info-content">
+
+                            <a href="tel:0900000000">
+                                0900 000 000
+                            </a>
+
+                        </div>
+
+                    </div>
+
+
+                    <div>
+
+                        <div class="info-title">
+                            Social
+                        </div>
+
+                        <div class="info-content">
+
+                            <a href="#" target="_blank">
+                                Instagram
+                            </a>
+
+                            <br>
+
+                            <a href="#" target="_blank">
+                                Facebook
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer>
+
+        <span>
+            © 2026 NOWHERE STUDIO
+        </span>
+
+        <span>
+            Nowhere to be found
+        </span>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+    <script>
+
+        /* =========================
+           LOADER
+        ========================= */
+
+        window.addEventListener("load", () => {
+
+            setTimeout(() => {
+
+                document
+                    .querySelector(".loader")
+                    .classList
+                    .add("hide");
+
+            }, 800);
+
+        });
+
+
+        /* =========================
+           SCROLL REVEAL
+        ========================= */
+
+        const observer = new IntersectionObserver(
+
+            entries => {
+
+                entries.forEach(entry => {
+
+                    if (entry.isIntersecting) {
+
+                        entry.target.classList.add("visible");
+
+                        observer.unobserve(entry.target);
+
+                    }
+
+                });
+
+            },
+
+            {
+                threshold: 0.12
+            }
+
+        );
+
+
+        document
+            .querySelectorAll(".reveal")
+            .forEach(element => {
+
+                observer.observe(element);
+
+            });
+
+
+        /* =========================
+           SIMPLE PARALLAX
+        ========================= */
+
+        const images =
+            document.querySelectorAll(".image-wrapper img");
+
+        window.addEventListener("scroll", () => {
+
+            images.forEach(image => {
+
+                const parent =
+                    image.parentElement;
+
+                const rect =
+                    parent.getBoundingClientRect();
+
+                const viewport =
+                    window.innerHeight;
+
+                if (
+                    rect.top < viewport &&
+                    rect.bottom > 0
+                ) {
+
+                    const progress =
+                        (viewport - rect.top) /
+                        (viewport + rect.height);
+
+                    const movement =
+                        (progress - .5) * 35;
+
+                    image.style.transform =
+                        `scale(1.05) translateY(${movement}px)`;
+
+                }
+
+            });
+
+        });
+
+    </script>
+
+</body>
+
+</html>
